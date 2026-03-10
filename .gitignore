@@ -1,0 +1,11 @@
+venv/
+.vscode/
+**__pycache__/
+data/solution/
+output/
+Docker Python Tutorial Complete/
+data_old/
+out/
+submission/
+vcpu/
+**.tar

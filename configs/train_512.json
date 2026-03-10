@@ -1,0 +1,293 @@
+{
+    "data_path": "arc/data/training",
+    "validation_path": "arc/data/evaluation",
+    "OUTPUT_PATH": "arc/output",
+    "augmentations": [
+        "rotations",
+        "mirrors",
+        "colorshift"
+    ],
+    "img_size": 32,
+    "ncolors": 10,
+    "DIRECT_LEARNING": true,
+    "STAGES": [
+        "reconstruction",
+        "task_inference"
+    ],
+    "TRAINING": {
+        "batch_size": 64,
+        "nworkers": 30,
+        "nepochs": 10000,
+        "validation_ratio": 0.1,
+        "logging_rate": 10,
+        "regularisation_factor": 0.1,
+        "loss_fn": "MULTILABELSOFTMARGINLOSS"
+    },
+    "WEIGHTS_CHECKPOINT": "",
+    "FEATURE_EXTRACTION": {
+        "OPTIMIZER": {
+            "NAME": "Adam",
+            "LEARNING_RATE": 5e-5,
+            "_SCHEDULER": {
+                "step_size": 50,
+                "gamma": 0.5
+            }
+        },
+        "FINAL_FEATURES": 512,
+        "CHECKPOINT": "",
+        "NETWORK_ARCHITECTURE": {
+            "first_conv": {
+                "active": true,
+                "pooling": null,
+                "filters": 8,
+                "size": 3,
+                "residual_mode": "cat",
+                "normalization_type": "batch",
+                "activation": "linear"
+            },
+            "backbone": {
+                "layers": [
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 7,
+                        "growth": 8,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "maxpool",
+                        "convolution": true,
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 8,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "maxpool",
+                        "convolution": true,
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 16,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "maxpool",
+                        "convolution": true,
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 16,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "maxpool",
+                        "convolution": true,
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 16,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "maxpool",
+                        "convolution": true,
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2
+                    }
+                ]
+            },
+            "out_activation": "linear"
+        }
+    },
+    "DECODER": {
+        "OPTIMIZER": {
+            "NAME": "Adam",
+            "LEARNING_RATE": 5e-5,
+            "_SCHEDULER": {
+                "step_size": 50,
+                "gamma": 0.5
+            }
+        },
+        "FINAL_FEATURES": 11,
+        "CHECKPOINT": "",
+        "NETWORK_ARCHITECTURE": {
+            "first_conv": {
+                "active": false,
+                "pooling": null
+            },
+            "backbone": {
+                "layers": [
+                    {
+                        "type": "transposed_conv",
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2,
+                        "filters": 256,
+                        "activation": "linear"
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 8,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "transposed_conv",
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2,
+                        "filters": 128,
+                        "activation": "linear"
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 8,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "transposed_conv",
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2,
+                        "filters": 64,
+                        "activation": "linear"
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 4,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "transposed_conv",
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2,
+                        "filters": 32,
+                        "activation": "linear"
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 8,
+                        "growth": 4,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "transposed_conv",
+                        "normalization_type": "batch",
+                        "size": 2,
+                        "stride": 2,
+                        "filters": 16,
+                        "activation": "linear"
+                    },
+                    {
+                        "type": "DenseModule",
+                        "normalization_type": "batch",
+                        "num_layers": 4,
+                        "growth": 4,
+                        "activation": "gelu"
+                    }
+                ]
+            },
+            "out_activation": "linear"
+        }
+    },
+    "TASK_ENCODER": {
+        "OPTIMIZER": {
+            "NAME": "Adam",
+            "LEARNING_RATE": 5e-5,
+            "_SCHEDULER": {
+                "step_size": 50,
+                "gamma": 0.5
+            }
+        },
+        "CHECKPOINT": "",
+        "NETWORK_ARCHITECTURE": {
+            "convolutional": false,
+            "first_conv": {
+                "active": false,
+                "pooling": null
+            },
+            "backbone": {
+                "layers": [
+                    {
+                        "type": "linear",
+                        "normalization_type": "group",
+                        "out_features": 1024,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "linear",
+                        "normalization_type": "group",
+                        "out_features": 1024,
+                        "activation": "gelu"
+                    }
+                ]
+            },
+            "out_activation": "linear"
+        }
+    },
+    "TASK_PROCESSOR": {
+        "OPTIMIZER": {
+            "NAME": "Adam",
+            "LEARNING_RATE": 5e-5,
+            "_SCHEDULER": {
+                "step_size": 50,
+                "gamma": 0.5
+            }
+        },
+        "CHECKPOINT": "",
+        "NETWORK_ARCHITECTURE": {
+            "convolutional": false,
+            "first_conv": {
+                "active": false,
+                "pooling": null
+            },
+            "backbone": {
+                "layers": [
+                    {
+                        "type": "linear",
+                        "normalization_type": "group",
+                        "out_features": 1024,
+                        "activation": "gelu"
+                    },
+                    {
+                        "type": "linear",
+                        "normalization_type": "group",
+                        "out_features": 1024,
+                        "activation": "gelu"
+                    }
+                ]
+            },
+            "out_activation": "linear"
+        }
+    }
+}

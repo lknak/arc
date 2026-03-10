@@ -1,0 +1,13 @@
+# Use arc base as entry
+FROM arc:base
+
+RUN bash -c 'mkdir -p /utils /submission'
+
+# Add script
+ADD docker_run_script.py /
+ADD utils/* /utils/
+ADD submission/best_val.pt /submission/best_val.pt
+ADD submission/training_settings.json /submission/training_settings.json
+
+# Execute the script
+CMD ["python", "./docker_run_script.py"]

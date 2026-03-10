@@ -1,0 +1,9 @@
+# Use basic Python 3 image as launching point
+FROM python:3.10-slim
+
+ADD reqs.txt /reqs.txt
+
+# Install dependencies
+RUN apt-get update && apt-get install build-essential -y
+
+RUN pip install -r reqs.txt
